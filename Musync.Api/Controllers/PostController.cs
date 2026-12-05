@@ -12,6 +12,7 @@ using Musync.Application.Features.Post;
 using Musync.Application.Features.Post.Commands;
 using Musync.Application.Features.Post.Commands.DeletePost;
 using Musync.Application.Features.Post.Commands.UpdatePostCaption;
+using Musync.Application.Features.Post.Commands.UpdatePostGenres;
 using Musync.Application.Features.Post.Queries.GetFeed;
 using Musync.Application.Features.Post.Queries.GetPost;
 using Musync.Application.Features.Post.Queries.GetUserPosts;
@@ -88,6 +89,19 @@ namespace Musync.Api.Controllers
         public async Task<ActionResult<PostDTO>> UpdatePostCaption([FromRoute] int postId, [FromBody] UpdatePostCaptionRequest request)
         {
             PostDTO post = await _mediator.Send(new UpdatePostCaptionCommand(postId, request.Caption));
+            return Ok(post);
+        }
+
+        [Authorize]
+        [HttpPut("{postId}/genres")]
+        [ProducesResponseType(typeof(PostDTO), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<ActionResult<PostDTO>> UpdatePostGenres([FromRoute] int postId, [FromBody] UpdatePostGenresRequest request)
+        {
+            PostDTO post = await _mediator.Send(new UpdatePostGenresCommand(postId, request.GenreIds));
             return Ok(post);
         }
 

@@ -36,6 +36,15 @@ namespace Musync.Persistance.Repositories
                 .FirstOrDefaultAsync(post => post.Id == postId);
         }
 
+        // Tracked, and without the author on purpose: the caller replaces Genres and saves,
+        // and an Included ApplicationUser would be rewritten along with it.
+        public Task<Post?> GetPostWithGenresAsync(int postId)
+        {
+            return _dbContext.Posts
+                .Include(post => post.Genres)
+                .FirstOrDefaultAsync(post => post.Id == postId);
+        }
+
         public Task<List<Post>> GetFeedAsync(int userId, int pageNumber, int pageSize)
         {
             // Own posts plus posts by users the caller follows. Ordered by Id because
