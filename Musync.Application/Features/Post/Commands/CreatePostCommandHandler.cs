@@ -16,21 +16,31 @@ namespace Musync.Application.Features.Post.Commands
         private readonly IMapper _mapper;
         private readonly IWebHostEnvironment _env;
         private readonly ICurrentUserService _currentUserService;
+        private readonly IGenreRepository _genreRepository;
 
-        public CreatePostCommandHandler(IPostRepository postRepository, IMapper mapper, IWebHostEnvironment env, ICurrentUserService currentUserService)
+        public CreatePostCommandHandler(
+            IPostRepository postRepository,
+            IMapper mapper,
+            IWebHostEnvironment env,
+            ICurrentUserService currentUserService,
+            IGenreRepository genreRepository)
         {
             _postRepository = postRepository;
             _mapper = mapper;
             _env = env;
             _currentUserService = currentUserService;
+            _genreRepository = genreRepository;
         }
         public async Task<PostDTO> Handle(CreatePostCommand request, CancellationToken cancellationToken)
         {
-            CreatePostCommandValidator validator = new CreatePostCommandValidator();
-            ValidationResult validationResult = await validator.ValidateAsync(request);
+            CreatePostCommandValidator validator = new CreatePostCommandValidator(_genreRepository);
+            ValidationResult validationResult = await validator.ValidateAsync(request, cancellationToken);
 
             if (validationResult.Errors.Any())
                 throw new BadRequestException("Invalid post", validationResult);
+
+            // Loaded before the image is written, so a failure here can't leave an orphan file.
+            List<Domain.Genre> genres = await _genreRepository.GetByIdsAsync(request.GenreIds);
 
             string imagePath = await SaveImage(request.Image, cancellationToken);
 
@@ -38,7 +48,8 @@ namespace Musync.Application.Features.Post.Commands
             {
                 AuthorId = _currentUserService.CurrentUserId,
                 Caption = request.Caption,
-                Image = imagePath
+                Image = imagePath,
+                Genres = genres
             };
 
             Domain.Post createdPost = await _postRepository.CreateAsync(postToCreate);

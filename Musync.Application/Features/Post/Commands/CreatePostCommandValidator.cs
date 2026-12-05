@@ -1,12 +1,16 @@
 using FluentValidation;
 using Musync.Application.Common;
+using Musync.Application.Contracts.Persistance;
 
 namespace Musync.Application.Features.Post.Commands
 {
     public sealed class CreatePostCommandValidator : AbstractValidator<CreatePostCommand>
     {
-        public CreatePostCommandValidator()
+        public CreatePostCommandValidator(IGenreRepository genreRepository)
         {
+            RuleFor(p => p.GenreIds)
+                .ValidPostGenreIds(genreRepository);
+
             RuleFor(p => p.Caption)
                 .MaximumLength(Domain.Post.CaptionMaxLength)
                 .WithMessage($"Caption must be {Domain.Post.CaptionMaxLength} characters or fewer.");

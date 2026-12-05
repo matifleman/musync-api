@@ -18,6 +18,7 @@ namespace Musync.Persistance.Repositories
         {
             List<Post> userPosts = await _dbContext.Posts
                 .Where(post => post.AuthorId == authorId)
+                .Include(post => post.Genres)
                 .ToListAsync();
 
             return userPosts;
@@ -31,6 +32,16 @@ namespace Musync.Persistance.Repositories
             return _dbContext.Posts
                 .AsNoTracking()
                 .Include(post => post.Author)
+                .Include(post => post.Genres)
+                .FirstOrDefaultAsync(post => post.Id == postId);
+        }
+
+        // Tracked, and without the author on purpose: the caller replaces Genres and saves,
+        // and an Included ApplicationUser would be rewritten along with it.
+        public Task<Post?> GetPostWithGenresAsync(int postId)
+        {
+            return _dbContext.Posts
+                .Include(post => post.Genres)
                 .FirstOrDefaultAsync(post => post.Id == postId);
         }
 
@@ -41,6 +52,7 @@ namespace Musync.Persistance.Repositories
             return _dbContext.Posts
                 .Where(post => post.AuthorId == userId || post.Author!.Followers!.Any(follower => follower.Id == userId))
                 .Include(post => post.Author)
+                .Include(post => post.Genres)
                 .OrderByDescending(post => post.Id)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)

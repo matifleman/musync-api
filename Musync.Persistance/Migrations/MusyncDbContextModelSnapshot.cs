@@ -807,6 +807,21 @@ namespace Musync.Persistance.Migrations
                     b.ToTable("Songs");
                 });
 
+            modelBuilder.Entity("PostGenre", b =>
+                {
+                    b.Property<int>("GenreId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PostId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("GenreId", "PostId");
+
+                    b.HasIndex("PostId");
+
+                    b.ToTable("PostGenre");
+                });
+
             modelBuilder.Entity("ApplicationUserApplicationUser", b =>
                 {
                     b.HasOne("Musync.Domain.ApplicationUser", null)
@@ -1059,6 +1074,21 @@ namespace Musync.Persistance.Migrations
                         .IsRequired();
 
                     b.Navigation("Release");
+                });
+
+            modelBuilder.Entity("PostGenre", b =>
+                {
+                    b.HasOne("Musync.Domain.Genre", null)
+                        .WithMany()
+                        .HasForeignKey("GenreId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Musync.Domain.Post", null)
+                        .WithMany()
+                        .HasForeignKey("PostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Musync.Domain.Band", b =>

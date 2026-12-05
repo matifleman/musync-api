@@ -18,6 +18,15 @@ namespace Musync.Persistance.Configurations
                 .HasForeignKey(p => p.AuthorId)
                 .IsRequired()
                 .OnDelete(DeleteBehavior.Cascade);
+
+            // Unidirectional skip navigation, same shape as BandConfiguration's BandInstrument:
+            // Genre doesn't need a Posts collection. Join rows cascade with either side.
+            builder.HasMany(p => p.Genres)
+                .WithMany()
+                .UsingEntity(
+                    "PostGenre",
+                    r => r.HasOne(typeof(Genre)).WithMany().HasForeignKey("GenreId"),
+                    l => l.HasOne(typeof(Post)).WithMany().HasForeignKey("PostId"));
         }
     }
 }
