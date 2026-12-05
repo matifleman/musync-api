@@ -34,6 +34,7 @@ namespace Musync.Application.Features.User.Commands.UpdateProfile
 
             user.FirstName = request.FirstName;
             user.LastName = request.LastName;
+            user.Bio = string.IsNullOrWhiteSpace(request.Bio) ? null : request.Bio.Trim();
 
             if (!string.Equals(user.UserName, request.UserName, StringComparison.Ordinal))
             {

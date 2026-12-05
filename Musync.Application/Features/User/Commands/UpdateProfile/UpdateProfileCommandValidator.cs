@@ -1,4 +1,5 @@
 using FluentValidation;
+using Musync.Domain;
 
 namespace Musync.Application.Features.User.Commands.UpdateProfile
 {
@@ -18,6 +19,10 @@ namespace Musync.Application.Features.User.Commands.UpdateProfile
                 .NotEmpty().WithMessage("Username is required.")
                 .MaximumLength(50).WithMessage("Username must be 50 characters or fewer.")
                 .Matches("^[a-zA-Z0-9._]+$").WithMessage("Username can only contain letters, numbers, dots, and underscores.");
+
+            RuleFor(c => c.Bio)
+                .MaximumLength(ApplicationUser.BioMaxLength)
+                .WithMessage($"Bio must be {ApplicationUser.BioMaxLength} characters or fewer.");
         }
     }
 }
