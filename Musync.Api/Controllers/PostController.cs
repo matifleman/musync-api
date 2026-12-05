@@ -14,6 +14,7 @@ using Musync.Application.Features.Post.Commands.DeletePost;
 using Musync.Application.Features.Post.Commands.UpdatePostCaption;
 using Musync.Application.Features.Post.Commands.UpdatePostGenres;
 using Musync.Application.Features.Post.Queries.GetFeed;
+using Musync.Application.Features.Post.Queries.GetForYouFeed;
 using Musync.Application.Features.Post.Queries.GetPost;
 using Musync.Application.Features.Post.Queries.GetUserPosts;
 
@@ -65,6 +66,22 @@ namespace Musync.Api.Controllers
             if (pageNumber < 1) pageNumber = 1;
 
             List<PostDTO> posts = await _mediator.Send(new GetFeedQuery(pageNumber, pageSize));
+            return Ok(posts);
+        }
+
+        [Authorize]
+        [HttpGet("for-you")]
+        [ProducesResponseType(typeof(List<PostDTO>), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult<List<PostDTO>>> GetForYouFeed(
+            [FromQuery] int pageNumber = 1,
+            [FromQuery] int pageSize = 20)
+        {
+            if (pageSize > 50) pageSize = 50;
+            if (pageSize < 1) pageSize = 20;
+            if (pageNumber < 1) pageNumber = 1;
+
+            List<PostDTO> posts = await _mediator.Send(new GetForYouFeedQuery(pageNumber, pageSize));
             return Ok(posts);
         }
 
