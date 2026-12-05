@@ -18,6 +18,7 @@ namespace Musync.Persistance.Repositories
         {
             List<Post> userPosts = await _dbContext.Posts
                 .Where(post => post.AuthorId == authorId)
+                .Include(post => post.Genres)
                 .ToListAsync();
 
             return userPosts;
@@ -31,6 +32,7 @@ namespace Musync.Persistance.Repositories
             return _dbContext.Posts
                 .AsNoTracking()
                 .Include(post => post.Author)
+                .Include(post => post.Genres)
                 .FirstOrDefaultAsync(post => post.Id == postId);
         }
 
@@ -41,6 +43,7 @@ namespace Musync.Persistance.Repositories
             return _dbContext.Posts
                 .Where(post => post.AuthorId == userId || post.Author!.Followers!.Any(follower => follower.Id == userId))
                 .Include(post => post.Author)
+                .Include(post => post.Genres)
                 .OrderByDescending(post => post.Id)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
