@@ -4,6 +4,8 @@ namespace Musync.Domain
 {
     public sealed class ApplicationUser : IdentityUser<int>
     {
+        public const int BioMaxLength = 160;
+
         public required string FirstName { get; set; }
         public required string LastName { get; set; }
         public DateOnly BornDate { get; set; }
