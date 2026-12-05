@@ -58,5 +58,22 @@ namespace Musync.Persistance.Repositories
                 .Take(pageSize)
                 .ToListAsync();
         }
-    }
+    
+        public Task<List<Post>> GetForYouAsync(int userId, IReadOnlyCollection<int> genreIds, int pageNumber, int pageSize)
+        {
+            // Same ranking idea as the Discover suggestions: posts sharing more genres with the
+            // caller's favorites come first, newest first within a tie. Posts with no match are
+            // kept at the end, so a caller with no favorite genres gets the latest posts from
+            // this same query instead of a separate fallback.
+            return _dbContext.Posts
+                .Where(post => post.AuthorId != userId)
+                .Include(post => post.Author)
+                .Include(post => post.Genres)
+                .OrderByDescending(post => post.Genres.Count(genre => genreIds.Contains(genre.Id)))
+                .ThenByDescending(post => post.Id)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+        }
+}
 }
