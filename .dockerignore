@@ -28,3 +28,11 @@ README.md
 !.git/config
 !.git/packed-refs
 !.git/refs/heads/**
+
+# Local dev data: never bake the developer's database or uploads into the image.
+Musync.Api/Musync.db*
+Musync.Api/wwwroot/images/
+Musync.Api/wwwroot/band-pictures/
+Musync.Api/wwwroot/release-covers/
+Musync.Api/wwwroot/profile-pictures/*
+!Musync.Api/wwwroot/profile-pictures/default.jpg

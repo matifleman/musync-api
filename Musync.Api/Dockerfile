@@ -28,6 +28,13 @@ RUN dotnet publish "./Musync.Api.csproj" -c $BUILD_CONFIGURATION -o /app/publish
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+# The app runs as the non-root $APP_UID, so it must own the folders it writes to: the
+# SQLite database and the upload folders. docker-compose mounts named volumes on these,
+# and a new named volume takes its ownership (and default.jpg) from the image.
+USER root
+RUN mkdir -p /app/data /app/wwwroot/images /app/wwwroot/profile-pictures /app/wwwroot/band-pictures /app/wwwroot/release-covers \
+    && chown -R $APP_UID /app/data /app/wwwroot/images /app/wwwroot/profile-pictures /app/wwwroot/band-pictures /app/wwwroot/release-covers
+USER $APP_UID
 ENV ASPNETCORE_ENVIRONMENT=Production
 ENV ASPNETCORE_URLS=http://0.0.0.0:5000
 ENTRYPOINT ["dotnet", "Musync.Api.dll"]

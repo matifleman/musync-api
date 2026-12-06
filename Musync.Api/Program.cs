@@ -3,6 +3,8 @@ using Musync.Api.ExceptionHandlers;
 using Musync.Api.Middleware;
 using Musync.Application;
 using Musync.Persistance;
+using Musync.Persistance.DatabaseContext;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using System.Threading.RateLimiting;
 
@@ -77,6 +79,13 @@ builder.Services.AddScoped<IExceptionHandler, UnauthorizedAccessExceptionHandler
 builder.Services.AddScoped<IExceptionHandler, DefaultExceptionHandler>();
 
 var app = builder.Build();
+
+// Create or upgrade the SQLite database on startup, so a fresh clone or a fresh Docker
+// volume runs with no separate `dotnet ef database update` step. A no-op when up to date.
+using (IServiceScope scope = app.Services.CreateScope())
+{
+    scope.ServiceProvider.GetRequiredService<MusyncDbContext>().Database.Migrate();
+}
 
 app.UseMiddleware<ExceptionMiddleware>();
 
