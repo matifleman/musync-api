@@ -1,0 +1,152 @@
+{
+  "password": "musync1234",
+  "users": [
+    {
+      "userName": "lucia.fernandez", "email": "lucia@example.com", "firstName": "Lucía", "lastName": "Fernández",
+      "bornDate": "1998-04-12", "picture": "avatars/lucia.png",
+      "bio": "Bassist. Rock with a pop heart. Looking for a guitarist for Los Amplificados.",
+      "instrumentIds": [4, 1], "genreIds": [1, 2],
+      "follows": ["martin.rossi", "tomas.gimenez", "camila.torres", "sofia.mendez"]
+    },
+    {
+      "userName": "tomas.gimenez", "email": "tomas@example.com", "firstName": "Tomás", "lastName": "Giménez",
+      "bornDate": "1994-09-03", "picture": "avatars/tomas.png",
+      "bio": "Sax player. Jazz on weekdays, blues on weekends.",
+      "instrumentIds": [6, 2], "genreIds": [3, 10],
+      "follows": ["nicolas.paz", "valentina.ruiz", "lucia.fernandez"]
+    },
+    {
+      "userName": "sofia.mendez", "email": "sofia@example.com", "firstName": "Sofía", "lastName": "Méndez",
+      "bornDate": "2000-01-27", "picture": "avatars/sofia.png",
+      "bio": "Producer and synth nerd. Neon Pulse.",
+      "instrumentIds": [10, 2], "genreIds": [7, 5],
+      "follows": ["diego.acosta", "camila.torres", "lucia.fernandez"]
+    },
+    {
+      "userName": "martin.rossi", "email": "martin@example.com", "firstName": "Martín", "lastName": "Rossi",
+      "bornDate": "1996-06-18", "picture": "avatars/martin.png",
+      "bio": "Drummer. Loud is a feature.",
+      "instrumentIds": [3, 1], "genreIds": [9, 1],
+      "follows": ["lucia.fernandez", "diego.acosta"]
+    },
+    {
+      "userName": "valentina.ruiz", "email": "valentina@example.com", "firstName": "Valentina", "lastName": "Ruiz",
+      "bornDate": "1997-11-05", "picture": "avatars/valentina.png",
+      "bio": "Violin and cello. Classical training, folk soul.",
+      "instrumentIds": [5, 9], "genreIds": [4, 8],
+      "follows": ["tomas.gimenez", "nicolas.paz"]
+    },
+    {
+      "userName": "diego.acosta", "email": "diego@example.com", "firstName": "Diego", "lastName": "Acosta",
+      "bornDate": "1999-03-22", "picture": "avatars/diego.png",
+      "bio": "Beats, breaks and reggae basslines.",
+      "instrumentIds": [3, 10], "genreIds": [5, 6],
+      "follows": ["sofia.mendez", "camila.torres", "martin.rossi"]
+    },
+    {
+      "userName": "camila.torres", "email": "camila@example.com", "firstName": "Camila", "lastName": "Torres",
+      "bornDate": "2001-08-09", "picture": "avatars/camila.png",
+      "bio": "Singer-songwriter. Piano first, then everything else.",
+      "instrumentIds": [2, 1], "genreIds": [2, 7],
+      "follows": ["sofia.mendez", "lucia.fernandez", "diego.acosta"]
+    },
+    {
+      "userName": "nicolas.paz", "email": "nicolas@example.com", "firstName": "Nicolás", "lastName": "Paz",
+      "bornDate": "1993-12-14", "picture": "avatars/nicolas.png",
+      "bio": "Guitar and trumpet. Blues standards and folk tunes.",
+      "instrumentIds": [1, 7], "genreIds": [10, 8],
+      "follows": ["tomas.gimenez", "valentina.ruiz"]
+    }
+  ],
+  "bands": [
+    {
+      "name": "Los Amplificados", "creator": "lucia.fernandez", "picture": "bands/los-amplificados.png",
+      "genreIds": [1, 9], "requiredInstrumentIds": [4, 3, 1],
+      "members": [ { "user": "lucia.fernandez", "instrumentId": 4 }, { "user": "martin.rossi", "instrumentId": 3 } ],
+      "followers": ["tomas.gimenez", "camila.torres", "nicolas.paz", "diego.acosta"],
+      "releases": [
+        { "title": "Primer Ensayo", "type": "Single", "cover": "covers/primer-ensayo.png", "songs": ["Primer Ensayo"] },
+        { "title": "Ruido Blanco", "type": "EP", "cover": "covers/ruido-blanco.png",
+          "songs": ["Ruido Blanco", "Distorsión", "Garage", "Hasta el Amanecer"] }
+      ]
+    },
+    {
+      "name": "Cuarteto Azul", "creator": "tomas.gimenez", "picture": "bands/cuarteto-azul.png",
+      "genreIds": [3, 10], "requiredInstrumentIds": [6, 7, 9, 2],
+      "members": [
+        { "user": "tomas.gimenez", "instrumentId": 6 }, { "user": "nicolas.paz", "instrumentId": 7 },
+        { "user": "valentina.ruiz", "instrumentId": 9 }
+      ],
+      "followers": ["lucia.fernandez", "camila.torres"],
+      "releases": [
+        { "title": "Noches de Jazz", "type": "Album", "cover": "covers/noches-de-jazz.png",
+          "songs": ["Blue Monday", "Café de Medianoche", "Swing en San Telmo", "Lluvia", "Standard Nº 5", "Último Set"] }
+      ]
+    },
+    {
+      "name": "Neon Pulse", "creator": "sofia.mendez", "picture": "bands/neon-pulse.png",
+      "genreIds": [7, 5], "requiredInstrumentIds": [10, 3, 2],
+      "members": [
+        { "user": "sofia.mendez", "instrumentId": 10 }, { "user": "diego.acosta", "instrumentId": 3 },
+        { "user": "camila.torres", "instrumentId": 2 }
+      ],
+      "followers": ["lucia.fernandez", "martin.rossi"],
+      "releases": [
+        { "title": "Frecuencias", "type": "Single", "cover": "covers/frecuencias.png", "songs": ["Frecuencias"] }
+      ]
+    }
+  ],
+  "posts": [
+    { "author": "valentina.ruiz", "image": "posts/string-quartet.png", "hoursAgo": 160, "genreIds": [4],
+      "caption": "Quartet rehearsal before Sunday's concert. Beethoven never gets easier.",
+      "likes": ["tomas.gimenez", "nicolas.paz"], "comments": [ ["tomas.gimenez", "Can't wait to hear it!"] ] },
+    { "author": "nicolas.paz", "image": "posts/blues-jam.png", "hoursAgo": 140, "genreIds": [10, 8],
+      "caption": "Tuesday blues jam. Bring your instrument, we'll find a key.",
+      "likes": ["tomas.gimenez", "valentina.ruiz", "lucia.fernandez"], "comments": [] },
+    { "author": "martin.rossi", "image": "posts/metal-riff.png", "hoursAgo": 120, "genreIds": [9, 1],
+      "caption": "New double-kick pattern for the EP. My neighbors hate me.",
+      "likes": ["lucia.fernandez", "diego.acosta"],
+      "comments": [ ["lucia.fernandez", "That's the one for Distorsión!"], ["diego.acosta", "Send me the stems"] ] },
+    { "author": "diego.acosta", "image": "posts/reggae-sunset.png", "hoursAgo": 100, "genreIds": [6],
+      "caption": "Sunset session on the rooftop. Reggae hits different at golden hour.",
+      "likes": ["sofia.mendez", "camila.torres"], "comments": [] },
+    { "author": "tomas.gimenez", "image": "posts/sax-solo.png", "hoursAgo": 90, "genreIds": [3],
+      "caption": "Transcribed a Coltrane solo this week. Fingers still recovering.",
+      "likes": ["nicolas.paz", "valentina.ruiz", "lucia.fernandez"], "comments": [ ["nicolas.paz", "Giant Steps?"], ["tomas.gimenez", "Of course"] ] },
+    { "author": "camila.torres", "image": "posts/pop-chorus.png", "hoursAgo": 80, "genreIds": [2],
+      "caption": "Wrote a chorus at 3am. It's either a hit or a disaster.",
+      "likes": ["sofia.mendez", "lucia.fernandez", "diego.acosta"], "comments": [ ["sofia.mendez", "Let's produce it this week"] ] },
+    { "author": "sofia.mendez", "image": "posts/synth-session.png", "hoursAgo": 70, "genreIds": [7],
+      "caption": "Modular patch of the day. No two takes sound the same.",
+      "likes": ["diego.acosta", "camila.torres"], "comments": [] },
+    { "author": "lucia.fernandez", "image": "posts/rehearsal-night.png", "hoursAgo": 60, "genreIds": [1],
+      "caption": "Rehearsal night with Los Amplificados. Still looking for a guitarist!",
+      "likes": ["martin.rossi", "camila.torres", "nicolas.paz"],
+      "comments": [ ["nicolas.paz", "I might know someone"], ["martin.rossi", "Best rehearsal so far"] ] },
+    { "author": "nicolas.paz", "image": "posts/folk-campfire.png", "hoursAgo": 50, "genreIds": [8],
+      "caption": "Folk tunes by the fire. Zambas and a borrowed guitar.",
+      "likes": ["valentina.ruiz"], "comments": [ ["valentina.ruiz", "Next time I bring the violin"] ] },
+    { "author": "valentina.ruiz", "image": "posts/vinyl-sunday.png", "hoursAgo": 40, "genreIds": [4, 3],
+      "caption": "Sunday vinyl: Bill Evans and a cup of coffee.",
+      "likes": ["tomas.gimenez"], "comments": [] },
+    { "author": "martin.rossi", "image": "posts/new-pedalboard.png", "hoursAgo": 30, "genreIds": [9],
+      "caption": "Built a pedalboard for Lucía's birthday. Fuzz included.",
+      "likes": ["lucia.fernandez"], "comments": [ ["lucia.fernandez", "Best gift ever"] ] },
+    { "author": "tomas.gimenez", "image": "posts/jazz-trio.png", "hoursAgo": 20, "genreIds": [3, 10],
+      "caption": "Cuarteto Azul live this Friday. 'Noches de Jazz' front to back.",
+      "likes": ["valentina.ruiz", "nicolas.paz", "camila.torres"], "comments": [ ["camila.torres", "I'll be there"] ] },
+    { "author": "diego.acosta", "image": "posts/beat-tape.png", "hoursAgo": 12, "genreIds": [5],
+      "caption": "Beat tape vol. 2 is done. 12 tracks, all sampled from my dad's records.",
+      "likes": ["sofia.mendez", "martin.rossi"], "comments": [] },
+    { "author": "sofia.mendez", "image": "posts/studio-day.png", "hoursAgo": 8, "genreIds": [7, 5],
+      "caption": "Neon Pulse in the studio mixing 'Frecuencias'.",
+      "likes": ["diego.acosta", "camila.torres", "lucia.fernandez"], "comments": [ ["diego.acosta", "That drop though"] ] },
+    { "author": "camila.torres", "image": "posts/festival-crowd.png", "hoursAgo": 4, "genreIds": [2, 7],
+      "caption": "First festival slot! Thank you to everyone who sang along.",
+      "likes": ["sofia.mendez", "diego.acosta", "lucia.fernandez", "martin.rossi"],
+      "comments": [ ["lucia.fernandez", "You were amazing"], ["sofia.mendez", "Proud of you"] ] },
+    { "author": "lucia.fernandez", "image": "posts/live-at-the-bar.png", "hoursAgo": 2, "genreIds": [1, 2],
+      "caption": "Playing 'Ruido Blanco' live tonight. Doors at 9.",
+      "likes": ["martin.rossi", "camila.torres"], "comments": [ ["martin.rossi", "Sticks ready"] ] }
+  ]
+}

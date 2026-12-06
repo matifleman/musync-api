@@ -4,6 +4,7 @@ using Musync.Api.Middleware;
 using Musync.Application;
 using Musync.Persistance;
 using Musync.Persistance.DatabaseContext;
+using Musync.Persistance.Seeding;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using System.Threading.RateLimiting;
@@ -82,9 +83,20 @@ var app = builder.Build();
 
 // Create or upgrade the SQLite database on startup, so a fresh clone or a fresh Docker
 // volume runs with no separate `dotnet ef database update` step. A no-op when up to date.
+// With SeedDemoData on (Development, see appsettings.Development.json), an empty database
+// is then filled with the demo dataset in SeedData/. A database with any user is left alone.
 using (IServiceScope scope = app.Services.CreateScope())
 {
     scope.ServiceProvider.GetRequiredService<MusyncDbContext>().Database.Migrate();
+
+    if (app.Configuration.GetValue("SeedDemoData", false))
+    {
+        await DemoDataSeeder.SeedAsync(
+            scope.ServiceProvider,
+            Path.Combine(AppContext.BaseDirectory, "SeedData"),
+            app.Environment.WebRootPath,
+            app.Logger);
+    }
 }
 
 app.UseMiddleware<ExceptionMiddleware>();
