@@ -1,18 +1,30 @@
 services:
   musync.api:
     image: ${DOCKER_REGISTRY-}musyncapi
-    environment:
-      - ASPNETCORE_ENVIRONMENT=Development
-      - ASPNETCORE_URLS=http://0.0.0.0:5000
-      - ASPNETCORE_HTTP_PORTS=8080
-    ports:
-      - "5000:5000"
-    volumes:
-      - ./Musync.Api/Musync.db:/app/Musync.db
-      - ./Musync.Api/wwwroot/images:/app/wwwroot/images
-      - ./Musync.Api/wwwroot/profile-pictures:/app/wwwroot/profile-pictures
-      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
-      - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
     build:
       context: .
       dockerfile: Musync.Api/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://0.0.0.0:5000
+      - ConnectionStrings__MusyncDatabaseConnectionString=Data Source=/app/data/Musync.db
+      # Local-development key so `docker compose up` works with no setup. Override it by
+      # setting JWT_KEY in a .env file next to this one; never reuse this value elsewhere.
+      - JwtSettings__Key=${JWT_KEY:-musync-local-development-only-key-not-for-production-use}
+    ports:
+      - "5000:5000"
+    volumes:
+      # Named volumes: created on first run and kept across restarts and rebuilds.
+      # `docker compose down -v` deletes them and starts from an empty database.
+      - musync-data:/app/data
+      - musync-images:/app/wwwroot/images
+      - musync-profile-pictures:/app/wwwroot/profile-pictures
+      - musync-band-pictures:/app/wwwroot/band-pictures
+      - musync-release-covers:/app/wwwroot/release-covers
+
+volumes:
+  musync-data:
+  musync-images:
+  musync-profile-pictures:
+  musync-band-pictures:
+  musync-release-covers:

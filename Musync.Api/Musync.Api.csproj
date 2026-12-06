@@ -29,4 +29,9 @@
     <Folder Include="wwwroot\profile-pictures\" />
   </ItemGroup>
 
+  <!-- Demo dataset loaded into an empty database on startup (see DemoDataSeeder). -->
+  <ItemGroup>
+    <None Update="SeedData\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
